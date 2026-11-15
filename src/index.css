@@ -221,3 +221,13 @@ dialog.project-dialog::backdrop {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Height of the tmux-style status bar. Taller on touch screens for comfortable targets. */
+:root {
+  --bar-h: 2.75rem;
+}
+@media (min-width: 64rem) {
+  :root {
+    --bar-h: 2.125rem;
+  }
+}
