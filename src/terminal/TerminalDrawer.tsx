@@ -6,29 +6,31 @@ import { Terminal } from './Terminal.tsx'
 /** The same terminal session, reachable from anywhere on the page. */
 export function TerminalDrawer() {
   const { drawerOpen, setDrawerOpen } = useUi()
-  const panelRef = useRef<HTMLDivElement>(null)
+
+  const wasOpen = useRef(false)
 
   useEffect(() => {
-    if (!drawerOpen) return
-    const panel = panelRef.current
+    if (!drawerOpen) {
+      // Closing removes the focused prompt, which drops focus on <body>.
+      // Hand it back to the button that opens the drawer.
+      if (wasOpen.current && document.activeElement === document.body) {
+        document.getElementById('terminal-toggle')?.focus({ preventScroll: true })
+      }
+      wasOpen.current = false
+      return
+    }
+    wasOpen.current = true
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setDrawerOpen(false)
     }
     window.addEventListener('keydown', onKey)
-    return () => {
-      window.removeEventListener('keydown', onKey)
-      // Hand focus back to the toggle if it was still inside the drawer.
-      if (panel?.contains(document.activeElement)) {
-        document.getElementById('terminal-toggle')?.focus({ preventScroll: true })
-      }
-    }
+    return () => window.removeEventListener('keydown', onKey)
   }, [drawerOpen, setDrawerOpen])
 
   if (!drawerOpen) return null
 
   return (
     <div
-      ref={panelRef}
       role="dialog"
       aria-label="Terminal"
       className="fixed inset-x-0 bottom-[calc(var(--bar-h)+env(safe-area-inset-bottom))] z-30 flex h-[min(27rem,62dvh)] animate-rise flex-col border-t border-line-strong bg-panel shadow-[0_-24px_60px_-20px_rgb(0_0_0/0.7)]"
