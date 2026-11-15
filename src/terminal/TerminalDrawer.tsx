@@ -29,6 +29,10 @@ export function TerminalDrawer() {
 
   if (!drawerOpen) return null
 
+  // On touch screens, focusing the prompt would raise the keyboard over the drawer
+  // before the visitor has chosen to type. The command buttons work without it.
+  const touch = window.matchMedia('(pointer: coarse)').matches
+
   return (
     <div
       role="dialog"
@@ -42,12 +46,12 @@ export function TerminalDrawer() {
         <button
           type="button"
           onClick={() => setDrawerOpen(false)}
-          className="rounded px-2 py-1 text-dim transition-colors hover:text-fg"
+          className="min-h-9 rounded px-2 text-dim transition-colors hover:text-fg"
         >
-          Close <span aria-hidden="true">(esc)</span>
+          Close <span className="[@media(hover:none)]:hidden" aria-hidden="true">(esc)</span>
         </button>
       </div>
-      <Terminal autoFocus className="mx-auto w-full max-w-6xl flex-1" />
+      <Terminal autoFocus={!touch} className="mx-auto w-full max-w-6xl flex-1" />
     </div>
   )
 }
