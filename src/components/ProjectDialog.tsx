@@ -45,7 +45,7 @@ export function ProjectDialog() {
               onClick={closeProject}
               className="min-h-9 rounded px-3 text-dim transition-colors hover:bg-raised hover:text-fg"
             >
-              Close <span aria-hidden="true">(esc)</span>
+              Close <span className="[@media(hover:none)]:hidden" aria-hidden="true">(esc)</span>
             </button>
           </div>
 

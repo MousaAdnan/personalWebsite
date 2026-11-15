@@ -3,7 +3,7 @@ import type { Project } from '../data/projects.ts'
 import { StatusTag } from './StatusTag.tsx'
 
 const linkClass =
-  'rounded-sm text-sky underline decoration-sky/30 underline-offset-4 transition-colors hover:decoration-sky'
+  '-my-2 rounded-sm py-2 text-sky underline decoration-sky/30 underline-offset-4 transition-colors hover:decoration-sky'
 
 /**
  * The whole card opens the write-up (the title button stretches over it),
