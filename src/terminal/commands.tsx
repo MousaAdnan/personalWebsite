@@ -4,7 +4,7 @@ import { experience, shortHash } from '../data/experience.ts'
 import { interests, isSectionId, profile, sections, type SectionId } from '../data/profile.ts'
 import { findProject, projects } from '../data/projects.ts'
 import { stack } from '../data/stack.ts'
-import { CopyEmail, Ext, Lines, Run } from './output.tsx'
+import { ConnectOutput, CopyEmail, Ext, Lines, ProjectFile, Run } from './output.tsx'
 
 /** What a command is allowed to do to the page around it. */
 export interface Env {
@@ -126,52 +126,6 @@ const files: Record<string, () => ReactNode> = {
   ),
 
   'contact.txt': () => <ConnectOutput />,
-}
-
-function ConnectOutput() {
-  const { email, github, linkedin } = profile.links
-  return (
-    <Lines>
-      <p className="text-fg">
-        Interested in collaborating, building something, or just talking about AI and software? Let’s connect.
-      </p>
-      <dl className="grid grid-cols-[auto_1fr] gap-x-4">
-        <dt className="text-faint">email</dt>
-        <dd>
-          <Ext href={email.href}>{email.label}</Ext>
-        </dd>
-        <dt className="text-faint">github</dt>
-        <dd>
-          <Ext href={github.href}>{github.label}</Ext>
-        </dd>
-        <dt className="text-faint">linkedin</dt>
-        <dd>
-          <Ext href={linkedin.href}>{linkedin.label}</Ext>
-        </dd>
-        <dt className="text-faint">resume</dt>
-        <dd>
-          <Run cmd="resume">download the PDF</Run>
-        </dd>
-      </dl>
-    </Lines>
-  )
-}
-
-function ProjectFile({ slug }: { slug: string }) {
-  const project = findProject(slug)
-  if (!project) return null
-  return (
-    <Lines>
-      <p>
-        <span className="text-fg">{project.name}</span> <span className="text-faint">[{project.status.toLowerCase()}]</span>
-      </p>
-      <p>{project.summary}</p>
-      <p className="text-faint">{project.stack.join(', ')}</p>
-      <p className="text-faint">
-        full write-up: <Run cmd={`open ${slug}`} />
-      </p>
-    </Lines>
-  )
 }
 
 /** Accepts `recleague`, `recleague.md`, `projects/recleague` and `projects/recleague.md`. */
