@@ -153,7 +153,8 @@
     left: 0.3rem;
     top: 0;
     width: 0.75rem;
-    height: 0.85em;
+    /* reaches the middle of the first text line, below the item's top padding */
+    height: calc(0.625rem + 0.8em);
     border-left: 1px solid var(--color-line-strong);
     border-bottom: 1px solid var(--color-line-strong);
   }

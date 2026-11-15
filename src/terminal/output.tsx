@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { profile } from '../data/profile.ts'
+import { findProject } from '../data/projects.ts'
 import { useTerminal } from './terminal-context.ts'
 
 /** A command you can click instead of typing. Amber always means "this is runnable". */
@@ -71,6 +72,52 @@ export function CopyEmail() {
       </p>
       <p>
         Or open a draft: <Ext href={profile.links.email.href}>{address}</Ext>
+      </p>
+    </Lines>
+  )
+}
+
+export function ConnectOutput() {
+  const { email, github, linkedin } = profile.links
+  return (
+    <Lines>
+      <p className="text-fg">
+        Interested in collaborating, building something, or just talking about AI and software? Let’s connect.
+      </p>
+      <dl className="grid grid-cols-[auto_1fr] gap-x-4">
+        <dt className="text-faint">email</dt>
+        <dd>
+          <Ext href={email.href}>{email.label}</Ext>
+        </dd>
+        <dt className="text-faint">github</dt>
+        <dd>
+          <Ext href={github.href}>{github.label}</Ext>
+        </dd>
+        <dt className="text-faint">linkedin</dt>
+        <dd>
+          <Ext href={linkedin.href}>{linkedin.label}</Ext>
+        </dd>
+        <dt className="text-faint">resume</dt>
+        <dd>
+          <Run cmd="resume">download the PDF</Run>
+        </dd>
+      </dl>
+    </Lines>
+  )
+}
+
+export function ProjectFile({ slug }: { slug: string }) {
+  const project = findProject(slug)
+  if (!project) return null
+  return (
+    <Lines>
+      <p>
+        <span className="text-fg">{project.name}</span> <span className="text-faint">[{project.status.toLowerCase()}]</span>
+      </p>
+      <p>{project.summary}</p>
+      <p className="text-faint">{project.stack.join(', ')}</p>
+      <p className="text-faint">
+        full write-up: <Run cmd={`open ${slug}`} />
       </p>
     </Lines>
   )
