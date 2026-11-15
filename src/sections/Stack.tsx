@@ -17,7 +17,15 @@ export function Stack() {
               <ul className="tree mt-1 font-mono text-sm">
                 {group.items.map((item) => (
                   <li key={item.name} className="pt-2.5">
-                    <span className="text-fg">{item.name}</span>
+                    <span className="text-fg">
+                      {/* Wrap between tools, never inside a name like scikit-learn. */}
+                      {item.name.split(', ').map((tool, index, all) => (
+                        <span key={tool} className="whitespace-nowrap">
+                          {tool}
+                          {index < all.length - 1 && ', '}
+                        </span>
+                      ))}
+                    </span>
                     <span className="block text-xs leading-relaxed text-faint">{item.where}</span>
                   </li>
                 ))}

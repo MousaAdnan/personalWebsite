@@ -17,7 +17,8 @@ export function ProjectCard({ project }: { project: Project }) {
     <article className="group relative flex h-full flex-col rounded-lg border border-line bg-panel p-5 transition-colors duration-200 focus-within:border-green/60 hover:border-green/60 hover:bg-raised sm:p-6">
       <div className="flex items-center justify-between gap-3 font-mono text-xs">
         <p className="truncate text-faint">
-          projects/<span className="text-sky">{slug}.md</span>
+          {featured && 'projects/'}
+          <span className="text-sky">{slug}.md</span>
         </p>
         <StatusTag status={project.status} />
       </div>
