@@ -103,7 +103,7 @@ export const projects: Project[] = [
     problem:
       'When someone living alone falls, the dangerous part is the time before anyone finds out. False alarms matter too: alert a family every time someone sits down hard and they stop listening.',
     myPart:
-      'I built the care-team model and its builder, the incident state machine and alert dispatch, the REST routes for both, and the React dashboard.',
+      'Built as a pair. We both worked across the C++ core, the REST server and the React dashboard.',
     features: [
       'Detects a fall as a hard impact, then a large change in orientation, then no recovery.',
       'Gives the resident a 30 to 60 second grace period to cancel before anyone is alerted.',
