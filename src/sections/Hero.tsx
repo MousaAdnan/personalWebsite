@@ -49,7 +49,7 @@ export function Hero() {
         </div>
 
         <WindowFrame title={`${profile.user}@${profile.host}: ~`} aside="zsh" className="shadow-[0_30px_80px_-30px_rgb(0_0_0/0.9)]">
-          <Terminal className="h-[27rem] lg:h-[32rem]" />
+          <Terminal className="h-[33rem] sm:h-[27rem] lg:h-[32rem]" />
         </WindowFrame>
       </div>
     </section>
