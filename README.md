@@ -39,7 +39,9 @@ All copy lives in `src/data/`. Components never hard-code it.
 To add a project, append an object to `projects` in `projects.ts`. It shows up as a card, in
 `ls projects/`, in tab completion, and as `open <slug>` with no other changes.
 
-The resume served by every download link is `public/Mousa_Adnan_Resume.pdf`. Replace the file to update it.
+The resume served by every download link (the buttons and the `resume` command) is
+`public/Mousa_Adnan_Resume.pdf`. It is the website copy of the resume, with no phone number. To update it,
+replace that file and keep the same name, so the links stay unchanged.
 
 ## Terminal commands
 
@@ -83,6 +85,35 @@ Adding a terminal command is one entry in `src/terminal/commands.tsx`. Give it a
 `npm run build` produces a static `dist/` folder that works on any static host (Vercel, Netlify,
 GitHub Pages, Cloudflare Pages). The build uses relative asset paths, so it also works from a
 subfolder such as `username.github.io/personalWebsite/`.
+
+### Vercel
+
+Import `MousaAdnan/personalWebsite` into Vercel with these settings:
+
+| Setting | Value |
+|---|---|
+| Framework preset | Vite |
+| Root directory | `./` |
+| Build command | `npm run build` |
+| Output directory | `dist` |
+| Install command | `npm install` |
+| Environment variables | None |
+
+Pushes to `main` deploy to production. Pushes to any other branch get a preview URL. The build
+type-checks first, so a TypeScript error fails the deploy. Run `npm run build` locally before pushing.
+
+### Custom domain
+
+Add the apex domain and `www` under Project Settings, then Domains, in Vercel. Then add the records
+Vercel lists at the domain registrar (for GoDaddy, under the domain's DNS settings):
+
+| Type | Name | Value |
+|---|---|---|
+| A | `@` | The IP Vercel shows |
+| CNAME | `www` | The target Vercel shows |
+
+Remove the registrar's default parked A record for `@` first. Vercel issues the HTTPS certificate
+automatically once DNS resolves.
 
 After the site has a domain, change the `og:image` tag in `index.html` to the absolute URL of
 `og.png`. Link previews on LinkedIn and elsewhere need an absolute address.
