@@ -115,6 +115,14 @@ Vercel lists at the domain registrar (for GoDaddy, under the domain's DNS settin
 Remove the registrar's default parked A record for `@` first. Vercel issues the HTTPS certificate
 automatically once DNS resolves.
 
+### Security headers
+
+`vercel.json` sets a Content Security Policy and the usual hardening headers (`nosniff`, no
+framing, a strict referrer policy, and a Permissions-Policy that turns off camera, microphone and
+location). The policy only allows scripts, styles, fonts and images from the site itself. If you add
+an external script, font, analytics tool or embed, add its host to the matching directive in
+`vercel.json`, or the browser will block it.
+
 After the site has a domain, change the `og:image` tag in `index.html` to the absolute URL of
 `og.png`. Link previews on LinkedIn and elsewhere need an absolute address.
 
