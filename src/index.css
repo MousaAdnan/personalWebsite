@@ -87,6 +87,13 @@
     color: var(--color-fg);
   }
 
+  /* The hero name's tight leading makes the two lines' highlight boxes overlap.
+     A see-through highlight doubles up in the overlap and leaves a lighter band,
+     so the name gets the same colour mixed solid. */
+  #home-title::selection {
+    background: color-mix(in oklab, var(--color-green) 35%, var(--color-ink));
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-green-bright);
     outline-offset: 3px;
@@ -140,34 +147,6 @@
     vertical-align: text-bottom;
     background: var(--color-green);
     animation: var(--animate-blink);
-  }
-
-  /* Tree connectors drawn with borders so they never depend on font glyphs. */
-  .tree > li {
-    position: relative;
-    padding-left: 1.5rem;
-  }
-  .tree > li::before {
-    content: '';
-    position: absolute;
-    left: 0.3rem;
-    top: 0;
-    width: 0.75rem;
-    /* reaches the middle of the first text line, below the item's top padding */
-    height: calc(0.625rem + 0.8em);
-    border-left: 1px solid var(--color-line-strong);
-    border-bottom: 1px solid var(--color-line-strong);
-  }
-  .tree > li::after {
-    content: '';
-    position: absolute;
-    left: 0.3rem;
-    top: 0;
-    bottom: 0;
-    border-left: 1px solid var(--color-line-strong);
-  }
-  .tree > li:last-child::after {
-    display: none;
   }
 
   .thin-scroll {

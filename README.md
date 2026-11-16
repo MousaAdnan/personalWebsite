@@ -34,7 +34,7 @@ All copy lives in `src/data/`. Components never hard-code it.
 | `projects.ts` | Project cards and their detail dialogs |
 | `experience.ts` | Roles, newest first |
 | `stack.ts` | Tools, grouped, each with where it was used |
-| `education.ts` | Degree, GPA, honours, coursework, certifications |
+| `education.ts` | Degree, GPA, honours, coursework by year (code and title), certifications |
 
 To add a project, append an object to `projects` in `projects.ts`. It shows up as a card, in
 `ls projects/`, in tab completion, and as `open <slug>` with no other changes.

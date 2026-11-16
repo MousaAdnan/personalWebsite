@@ -46,11 +46,51 @@ export const projects: Project[] = [
     repo: 'https://github.com/MousaAdnan/recleagueapp',
   },
   {
+    slug: 'lapsus',
+    name: 'Detector Lapsus',
+    kind: 'Fall detection and alerting, team of two',
+    status: 'In progress',
+    featured: true,
+    summary:
+      'Fall detection and caregiver alerting for older adults living alone, with a C++ core and a React dashboard.',
+    problem:
+      'When someone living alone falls, the dangerous part is the time before anyone finds out. False alarms matter too: alert a family every time someone sits down hard and they stop listening.',
+    myPart:
+      'Built as a pair. We both worked across the C++ core, the REST server and the React dashboard.',
+    features: [
+      'Detects a fall as a hard impact, then a large change in orientation, then no recovery.',
+      'Gives the resident a 30 to 60 second grace period to cancel before anyone is alerted.',
+      'Alerts every caregiver in the first tier by dashboard, simulated SMS and simulated email.',
+      'Incidents move through five explicit states, and the full history survives a restart in SQLite.',
+      'A C++17 domain core with no UI or network code, a Crow REST server on top, and GoogleTest suites.',
+    ],
+    stack: ['C++17', 'CMake', 'SQLite', 'React', 'Vite', 'GoogleTest'],
+    repoNote: 'Private course repository (CS 3307)',
+  },
+  {
+    slug: 'vaultwatch',
+    name: 'VaultWatch',
+    kind: 'Fraud detection, team of five',
+    status: 'In progress',
+    summary:
+      'A real-time financial fraud detector built with Western Cyber Society for the Canadian Tech Summit.',
+    problem:
+      'Fraud is rare, which is what makes it hard to learn: in our data only 0.13% of transactions are fraudulent, so a model can look accurate while catching nothing.',
+    myPart:
+      'I own the fraud classifier: training, class weighting, evaluation and tests. I also review the lead developer’s pull requests.',
+    features: [
+      'Logistic regression and XGBoost models trained on 6.3 million simulated transactions.',
+      'Class weighting tuned for a 0.13% fraud rate, so the rare class is not drowned out.',
+      'pytest coverage for the model code, inside a GitHub and Jira pull-request workflow.',
+    ],
+    stack: ['Python', 'Pandas', 'scikit-learn', 'XGBoost', 'pytest'],
+    repoNote: 'Team repository, not public yet',
+  },
+  {
     slug: 'github-health',
     name: 'GitHub Repository Health Dashboard',
     kind: 'Data pipeline and dashboard',
     status: 'Live demo',
-    featured: true,
     summary:
       'Type in a GitHub username and get a 0 to 100 health score for every public repo, so you can tell what is still alive.',
     problem:
@@ -73,46 +113,6 @@ export const projects: Project[] = [
       href: 'https://github-health-o1me.onrender.com/',
       note: 'Free hosting, so the first load can take about 50 seconds.',
     },
-  },
-  {
-    slug: 'vaultwatch',
-    name: 'VaultWatch',
-    kind: 'Fraud detection, team of five',
-    status: 'In progress',
-    summary:
-      'A real-time financial fraud detector built with Western Cyber Society for the Canadian Tech Summit.',
-    problem:
-      'Fraud is rare, which is what makes it hard to learn: in our data only 0.13% of transactions are fraudulent, so a model can look accurate while catching nothing.',
-    myPart:
-      'I own the fraud classifier: training, class weighting, evaluation and tests. I also review the lead developer’s pull requests.',
-    features: [
-      'Logistic regression and XGBoost models trained on 6.3 million simulated transactions.',
-      'Class weighting tuned for a 0.13% fraud rate, so the rare class is not drowned out.',
-      'pytest coverage for the model code, inside a GitHub and Jira pull-request workflow.',
-    ],
-    stack: ['Python', 'Pandas', 'scikit-learn', 'XGBoost', 'pytest'],
-    repoNote: 'Team repository, not public yet',
-  },
-  {
-    slug: 'lapsus',
-    name: 'Detector Lapsus',
-    kind: 'Fall detection and alerting, team of two',
-    status: 'In progress',
-    summary:
-      'Fall detection and caregiver alerting for older adults living alone, with a C++ core and a React dashboard.',
-    problem:
-      'When someone living alone falls, the dangerous part is the time before anyone finds out. False alarms matter too: alert a family every time someone sits down hard and they stop listening.',
-    myPart:
-      'Built as a pair. We both worked across the C++ core, the REST server and the React dashboard.',
-    features: [
-      'Detects a fall as a hard impact, then a large change in orientation, then no recovery.',
-      'Gives the resident a 30 to 60 second grace period to cancel before anyone is alerted.',
-      'Alerts every caregiver in the first tier by dashboard, simulated SMS and simulated email.',
-      'Incidents move through five explicit states, and the full history survives a restart in SQLite.',
-      'A C++17 domain core with no UI or network code, a Crow REST server on top, and GoogleTest suites.',
-    ],
-    stack: ['C++17', 'CMake', 'SQLite', 'React', 'Vite', 'GoogleTest'],
-    repoNote: 'Private course repository (CS 3307)',
   },
   {
     slug: 'martype',

@@ -22,18 +22,6 @@ export function Projects() {
           </li>
         ))}
       </ul>
-      <p className="mt-8 max-w-[36rem] text-dim">
-        Select a card for the full write-up: the problem, what it does and what I built. More code is on{' '}
-        <a
-          href="https://github.com/MousaAdnan"
-          target="_blank"
-          rel="noreferrer"
-          className="text-sky underline decoration-sky/30 underline-offset-4 hover:decoration-sky"
-        >
-          GitHub
-        </a>
-        .
-      </p>
     </Section>
   )
 }
