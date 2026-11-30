@@ -15,7 +15,7 @@ export const stack: StackGroup[] = [
       { name: 'Python', where: 'health dashboard, VaultWatch' },
       { name: 'TypeScript / JavaScript', where: 'league platform, health dashboard, this site' },
       { name: 'C++', where: 'Detector Lapsus' },
-      { name: 'C', where: 'systems coursework, CS50x' },
+      { name: 'C', where: 'CS 2211 and CS 3305, CS50x' },
       { name: 'SQL', where: 'PostgreSQL and SQLite schemas' },
       { name: 'HTML / CSS', where: 'every frontend here' },
     ],
@@ -62,14 +62,6 @@ export const stack: StackGroup[] = [
       { name: 'ISO/IEC 42001, NIST AI RMF', where: 'Deloitte' },
       { name: 'Firewalls and network support', where: 'Corvit Networks' },
       { name: 'CompTIA Security+', where: 'certification' },
-    ],
-  },
-  {
-    dir: 'foundations',
-    items: [
-      { name: 'Data structures and algorithms', where: 'coursework, the team balancer' },
-      { name: 'Object-oriented design', where: 'coursework, Detector Lapsus' },
-      { name: 'Operating systems', where: 'coursework' },
     ],
   },
 ]
