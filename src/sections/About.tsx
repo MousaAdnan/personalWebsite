@@ -1,19 +1,8 @@
 import { Section } from '../components/Section.tsx'
 import { WindowFrame } from '../components/WindowFrame.tsx'
-import { useUi } from '../context/ui-context.ts'
 import { profile, running } from '../data/profile.ts'
-import { useTerminal } from '../terminal/terminal-context.ts'
 
 export function About() {
-  const { setDrawerOpen } = useUi()
-  const { run } = useTerminal()
-
-  // The two hobbies with a terminal command behind them open the drawer and run it.
-  const play = (command: string) => {
-    setDrawerOpen(true)
-    run(command)
-  }
-
   return (
     <Section id="about" title="I start with what I don’t know.">
       <div className="grid gap-x-12 gap-y-12 xl:grid-cols-[minmax(0,1fr)_23rem]">
@@ -23,18 +12,6 @@ export function About() {
               {paragraph}
             </p>
           ))}
-          <p>
-            Away from the keyboard it’s guitar and music, cricket and most other sports, the gym, and drawing or
-            painting. Two of those have commands:{' '}
-            <button type="button" onClick={() => play('guitar')} className="font-mono text-base text-amber underline decoration-amber/30 underline-offset-4 hover:decoration-amber">
-              guitar
-            </button>{' '}
-            and{' '}
-            <button type="button" onClick={() => play('cricket')} className="font-mono text-base text-amber underline decoration-amber/30 underline-offset-4 hover:decoration-amber">
-              cricket
-            </button>
-            .
-          </p>
         </div>
 
         <WindowFrame title="ps --running" className="self-start">
