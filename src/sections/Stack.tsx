@@ -10,14 +10,18 @@ export function Stack() {
       </p>
 
       <WindowFrame title="tree stack/">
-        <div className="columns-1 gap-x-10 px-5 pt-6 pb-1 sm:columns-2 sm:px-7 xl:columns-3">
+        <div className="divide-y divide-line">
           {stack.map((group) => (
-            <section key={group.dir} aria-label={group.dir} className="mb-7 break-inside-avoid">
-              <h3 className="font-mono text-sm text-sky">{group.dir}/</h3>
-              <ul className="tree mt-1 font-mono text-sm">
+            <section
+              key={group.dir}
+              aria-label={group.dir}
+              className="grid gap-x-8 gap-y-5 px-6 py-7 sm:px-8 sm:py-8 md:grid-cols-[11rem_minmax(0,1fr)]"
+            >
+              <h3 className="font-mono text-sm text-sky md:pt-0.5">{group.dir}/</h3>
+              <ul className="grid gap-x-10 gap-y-5 sm:grid-cols-2">
                 {group.items.map((item) => (
-                  <li key={item.name} className="pt-2.5">
-                    <span className="text-fg">
+                  <li key={item.name}>
+                    <p className="font-mono text-[0.9375rem] leading-snug text-fg">
                       {/* Wrap between tools, never inside a name like scikit-learn. */}
                       {item.name.split(', ').map((tool, index, all) => (
                         <span key={tool} className="whitespace-nowrap">
@@ -25,8 +29,8 @@ export function Stack() {
                           {index < all.length - 1 && ', '}
                         </span>
                       ))}
-                    </span>
-                    <span className="block text-xs leading-relaxed text-faint">{item.where}</span>
+                    </p>
+                    <p className="mt-1 text-sm leading-snug text-faint">{item.where}</p>
                   </li>
                 ))}
               </ul>
