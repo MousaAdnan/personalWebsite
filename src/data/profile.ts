@@ -15,7 +15,7 @@ export const profile = {
   timeZone: 'America/Toronto',
 
   blurb:
-    'I build software for problems that are already someone’s headache: a cricket league that ran on group chats, repos nobody maintains, fraud hiding in 6.3 million simulated transactions.',
+    'I like learning how something works properly, then building something useful with it.',
 
   about: [
     'I’m studying computer science at Western, and most of what I know I learned by being handed something unfamiliar. An AI governance engagement at Deloitte. A firewall on a client site. A league organizer who wanted signups out of a group chat.',
@@ -55,8 +55,8 @@ export const sections = [
   { id: 'home', title: 'Home' },
   { id: 'about', title: 'About' },
   { id: 'projects', title: 'Projects' },
-  { id: 'stack', title: 'Stack' },
   { id: 'experience', title: 'Experience' },
+  { id: 'stack', title: 'Stack' },
   { id: 'education', title: 'Education' },
   { id: 'contact', title: 'Contact' },
 ] as const
