@@ -5,10 +5,6 @@ import { stack } from '../data/stack.ts'
 export function Stack() {
   return (
     <Section id="stack" title="What I work with" note={`${stack.length} folders`}>
-      <p className="mb-8 max-w-[36rem] text-lg text-dim">
-        No skill bars. Each line says where I’ve actually used the thing, and that is the whole claim.
-      </p>
-
       <WindowFrame title="tree stack/">
         <div className="divide-y divide-line">
           {stack.map((group) => (

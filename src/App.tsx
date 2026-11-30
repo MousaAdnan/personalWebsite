@@ -22,8 +22,8 @@ function Page() {
         <Hero />
         <About />
         <Projects />
-        <Stack />
         <Experience />
+        <Stack />
         <Education />
         <Contact />
       </main>
