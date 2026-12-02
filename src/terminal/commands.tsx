@@ -233,7 +233,7 @@ const commands: Record<string, Command> = {
               <li key={project.slug} className="grid gap-x-4 sm:grid-cols-[11rem_1fr]">
                 <Run cmd={`open ${project.slug}`}>{project.slug}.md</Run>
                 <span>
-                  {project.name} <span className="text-faint">[{project.status.toLowerCase()}]</span>
+                  {project.name} {project.status && <span className="text-faint">[{project.status.toLowerCase()}]</span>}
                 </span>
               </li>
             ))}
