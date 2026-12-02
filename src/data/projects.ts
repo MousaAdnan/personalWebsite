@@ -3,7 +3,8 @@ export interface Project {
   slug: string
   name: string
   kind: string
-  status: 'In use' | 'Live demo' | 'In progress' | 'Course project'
+  /** Omitted when no status tag should show. */
+  status?: 'In use' | 'Live demo' | 'In progress'
   summary: string
   problem: string
   /** What I personally built, for team projects. */
@@ -118,11 +119,9 @@ export const projects: Project[] = [
     slug: 'martype',
     name: 'MarType',
     kind: 'Typing game, team of five',
-    status: 'Course project',
-    summary: 'A Java and JavaFX typing game built for CS 2212, with saved high scores and a parental dashboard.',
+    summary: 'A Java and JavaFX typing game with saved high scores and a parental dashboard.',
     problem:
       'Five people building separate screens had to end up with one game: shared navigation, scores that survive a restart and a bad save file, and settings a parent can lock.',
-    myPart: 'I built score persistence, the screen manager integration and the parental dashboard.',
     features: [
       'A singleton high-score service on Java NIO that keeps the top ten scores across sessions.',
       'A score loader that skips corrupted rows instead of crashing on a damaged save file.',

@@ -50,7 +50,7 @@ export function ProjectDialog() {
           </div>
 
           <div className="thin-scroll overflow-y-auto overscroll-contain px-5 py-7 sm:px-8 sm:py-9">
-            <StatusTag status={shown.status} />
+            {shown.status && <StatusTag status={shown.status} />}
             <h3 id="project-dialog-title" className="mt-3 text-3xl leading-tight font-semibold tracking-[-0.02em]">
               {shown.name}
             </h3>

@@ -112,7 +112,7 @@ export function ProjectFile({ slug }: { slug: string }) {
   return (
     <Lines>
       <p>
-        <span className="text-fg">{project.name}</span> <span className="text-faint">[{project.status.toLowerCase()}]</span>
+        <span className="text-fg">{project.name}</span> {project.status && <span className="text-faint">[{project.status.toLowerCase()}]</span>}
       </p>
       <p>{project.summary}</p>
       <p className="text-faint">{project.stack.join(', ')}</p>

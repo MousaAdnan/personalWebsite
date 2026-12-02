@@ -20,7 +20,7 @@ export function ProjectCard({ project }: { project: Project }) {
           {featured && 'projects/'}
           <span className="text-sky">{slug}.md</span>
         </p>
-        <StatusTag status={project.status} />
+        {project.status && <StatusTag status={project.status} />}
       </div>
 
       <h3
