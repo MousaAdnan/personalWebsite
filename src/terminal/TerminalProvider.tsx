@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { booted } from '../boot.ts'
 import { useUi } from '../context/ui-context.ts'
 import { execute, introCommands, NO_ECHO, type Env } from './commands.tsx'
 import { TerminalContext, type Entry, type TerminalState } from './terminal-context.ts'
@@ -68,7 +69,9 @@ export function TerminalProvider({ children }: { children: ReactNode }) {
     }
 
     void (async () => {
-      await sleep(skipped ? 0 : 600)
+      // Start typing once the page has faded in, not while it is still hidden.
+      await booted
+      await sleep(skipped ? 0 : 500)
       while (pending.length && !skipped && !disposed) {
         const command = pending[0]
         for (let i = 1; i <= command.length && !skipped && !disposed; i++) {

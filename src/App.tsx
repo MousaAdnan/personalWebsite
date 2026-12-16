@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+import { revealApp } from './boot.ts'
 import { ProjectDialog } from './components/ProjectDialog.tsx'
 import { StatusBar } from './components/StatusBar.tsx'
 import { UiProvider } from './context/UiProvider.tsx'
@@ -15,6 +17,9 @@ import { TerminalProvider } from './terminal/TerminalProvider.tsx'
 
 function Page() {
   useHotkeys()
+
+  // First render is committed: fade the loading skeleton out and the page in.
+  useEffect(revealApp, [])
 
   return (
     <>
